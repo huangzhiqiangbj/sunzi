@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "word-document-server": {
+      "command": "/Users/huangzhiqiang/Documents/demo/.cursor/mcp-servers/word-mcp-venv/bin/python",
+      "args": [
+        "/Users/huangzhiqiang/Documents/demo/.cursor/mcp-servers/Office-Word-MCP-Server/word_mcp_server.py"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "MCP_DEBUG": "0"
+      }
+    }
+  }
+}

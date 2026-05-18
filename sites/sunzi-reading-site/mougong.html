@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>谋攻篇｜孙子兵法结构化导读</title>
+  <style>
+    :root {
+      --ink: #1f1b16;
+      --text: #40372d;
+      --muted: #7b6f61;
+      --line: rgba(64, 55, 45, 0.16);
+      --paper: #fffaf0;
+      --cinnabar: #a33a28;
+      --cinnabar-dark: #7b2419;
+      --jade: #315d52;
+      --gold: #b78a43;
+      --shadow: 0 22px 70px rgba(60, 44, 28, 0.13);
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(179, 137, 64, 0.2), transparent 28%),
+        radial-gradient(circle at 82% 10%, rgba(49, 93, 82, 0.18), transparent 34%),
+        linear-gradient(180deg, #efe2cb 0%, #fffaf0 38%, #f7eddb 100%);
+      font-family: "Songti SC", "Noto Serif CJK SC", "STSong", "PingFang SC", "Microsoft YaHei", serif;
+      line-height: 1.72;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      content: "";
+      background-image:
+        linear-gradient(rgba(72, 54, 36, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(72, 54, 36, 0.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 82%);
+    }
+
+    button,
+    input { font: inherit; }
+    button { cursor: pointer; }
+
+    .shell {
+      width: min(1440px, calc(100% - 36px));
+      margin: 0 auto 96px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px 0;
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .seal {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      color: #fffaf0;
+      background: var(--cinnabar);
+      border-radius: 12px;
+      box-shadow: 0 12px 26px rgba(123, 36, 25, 0.2);
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .nav a {
+      padding: 9px 13px;
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav a:hover {
+      border-color: var(--line);
+      background: rgba(255, 250, 240, 0.72);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+      gap: 24px;
+      min-height: 440px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 36px;
+      background:
+        linear-gradient(135deg, rgba(255, 250, 240, 0.93), rgba(246, 235, 216, 0.88)),
+        radial-gradient(circle at 80% 20%, rgba(163, 58, 40, 0.12), transparent 28%);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      gap: 8px;
+      padding: 6px 12px;
+      color: var(--cinnabar-dark);
+      background: rgba(163, 58, 40, 0.1);
+      border: 1px solid rgba(163, 58, 40, 0.18);
+      border-radius: 999px;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    p { margin-top: 0; }
+
+    h1 {
+      max-width: 900px;
+      margin: 22px 0 16px;
+      color: var(--ink);
+      font-size: clamp(38px, 5vw, 72px);
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: clamp(28px, 3vw, 44px);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+    }
+
+    h3,
+    h4 { color: var(--ink); }
+
+    .lead {
+      max-width: 800px;
+      margin-bottom: 24px;
+      color: #4d4235;
+      font-size: clamp(17px, 1.5vw, 20px);
+      line-height: 1.68;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255, 250, 240, 0.76);
+      text-decoration: none;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-weight: 900;
+    }
+
+    .button.primary {
+      color: #fffaf0;
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 780px;
+    }
+
+    .stat {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255, 250, 240, 0.58);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--ink);
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .bamboo-panel {
+      position: relative;
+      display: grid;
+      align-content: center;
+      min-height: 360px;
+      padding: 30px;
+      border: 1px solid rgba(49, 93, 82, 0.18);
+      border-radius: 30px;
+      background:
+        linear-gradient(135deg, rgba(49, 93, 82, 0.12), rgba(183, 138, 67, 0.11)),
+        rgba(255, 250, 240, 0.52);
+      overflow: hidden;
+    }
+
+    .scroll-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      min-height: 300px;
+    }
+
+    .slat {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 8px;
+      color: #38291c;
+      border: 1px solid rgba(64, 55, 45, 0.14);
+      border-radius: 18px;
+      background:
+        linear-gradient(90deg, rgba(255, 250, 240, 0.68), rgba(235, 213, 174, 0.72)),
+        repeating-linear-gradient(90deg, rgba(96, 72, 38, 0.07) 0 1px, transparent 1px 13px);
+      writing-mode: vertical-rl;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      box-shadow: 0 18px 38px rgba(79, 59, 34, 0.12);
+    }
+
+    .section {
+      margin-top: 24px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: rgba(255, 250, 240, 0.82);
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 22px;
+      margin-bottom: 18px;
+    }
+
+    .section-desc {
+      max-width: 640px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .chapter-card,
+    .detail-box,
+    .sentence-card,
+    .reader-sidebar,
+    .explain-panel,
+    .concept-card,
+    .graph-card,
+    .full-text-card {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 250, 240, 0.72);
+    }
+
+    .chapter-card {
+      min-height: 190px;
+      padding: 18px;
+    }
+
+    .chapter-card.active {
+      border-color: rgba(163, 58, 40, 0.38);
+      box-shadow: 0 16px 38px rgba(123, 36, 25, 0.12);
+    }
+
+    .chapter-title {
+      display: block;
+      margin: 10px 0 6px;
+      color: var(--ink);
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.22;
+    }
+
+    .chapter-meta {
+      color: var(--muted);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .chapter-detail {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .detail-box { padding: 20px; }
+
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr) 300px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .reader-sidebar,
+    .explain-panel {
+      position: sticky;
+      top: 84px;
+      padding: 16px;
+    }
+
+    .search-box {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--text);
+      background: rgba(255, 250, 240, 0.85);
+      outline: none;
+    }
+
+    .sentence-nav {
+      display: grid;
+      gap: 8px;
+      max-height: 58vh;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .sentence-nav button {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      color: var(--text);
+      background: transparent;
+      text-align: left;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .sentence-nav button.active {
+      color: var(--cinnabar-dark);
+      background: rgba(163, 58, 40, 0.1);
+      border-color: rgba(163, 58, 40, 0.22);
+    }
+
+    .progress-shell {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .progress-bar {
+      height: 8px;
+      margin-bottom: 8px;
+      border-radius: 999px;
+      background: rgba(64, 55, 45, 0.1);
+      overflow: hidden;
+    }
+
+    .progress-bar span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--cinnabar);
+      transition: width 0.2s ease;
+    }
+
+    .sentence-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .sentence-card {
+      padding: 20px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    .sentence-card.active {
+      border-color: rgba(163, 58, 40, 0.4);
+      box-shadow: 0 16px 44px rgba(123, 36, 25, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .sentence-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sentence-index {
+      color: var(--cinnabar-dark);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .favorite {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--muted);
+      background: rgba(255, 250, 240, 0.62);
+      line-height: 1;
+    }
+
+    .favorite.active {
+      color: #fffaf0;
+      background: var(--cinnabar);
+      border-color: var(--cinnabar);
+    }
+
+    .original {
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.72;
+    }
+
+    .translation {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      color: #4c4135;
+      background: rgba(244, 234, 216, 0.66);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+    }
+
+    .plain {
+      margin: 14px 0 0;
+      font-size: 16px;
+    }
+
+    .caocao-note {
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-left: 4px solid var(--gold);
+      border-radius: 14px;
+      background: rgba(183, 138, 67, 0.11);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+    }
+
+    .caocao-note strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 5px 10px;
+      border: 1px solid rgba(49, 93, 82, 0.18);
+      border-radius: 999px;
+      color: var(--jade);
+      background: rgba(49, 93, 82, 0.08);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    button.tag { border-color: rgba(49, 93, 82, 0.18); }
+    mark { color: inherit; background: rgba(183, 138, 67, 0.28); border-radius: 4px; }
+
+    .explain-block {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .explain-block:last-child { border-bottom: 0; }
+
+    .explain-block h4 {
+      margin-bottom: 4px;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+    }
+
+    .explain-block p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+    }
+
+    .graph-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .graph-card {
+      min-height: 560px;
+      padding: 14px;
+    }
+
+    .graph-card svg {
+      width: 100%;
+      height: 540px;
+      overflow: visible;
+    }
+
+    .link {
+      stroke: rgba(64, 55, 45, 0.28);
+      stroke-width: 1.4;
+    }
+
+    .link-label {
+      fill: rgba(64, 55, 45, 0.52);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      text-anchor: middle;
+    }
+
+    .node {
+      cursor: pointer;
+      transition: opacity 0.18s ease;
+    }
+
+    .node circle {
+      fill: rgba(255, 250, 240, 0.94);
+      stroke: rgba(49, 93, 82, 0.38);
+      stroke-width: 1.5;
+      filter: drop-shadow(0 8px 14px rgba(45, 34, 21, 0.12));
+    }
+
+    .node text {
+      fill: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+
+    .dimmed { opacity: 0.25; }
+
+    .concept-card { padding: 20px; }
+
+    .quote {
+      margin: 16px 0;
+      padding: 16px;
+      border-radius: 18px;
+      color: var(--ink);
+      background: rgba(244, 234, 216, 0.68);
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .relation-list,
+    .related-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .related-list { margin-top: 8px; }
+
+    .relation-item,
+    .related-list button {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 250, 240, 0.58);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+    }
+
+    .related-list button {
+      color: var(--text);
+      text-align: left;
+    }
+
+    .full-text-card {
+      padding: 24px;
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1.95;
+    }
+
+    .full-text-card p {
+      margin-bottom: 18px;
+      text-indent: 2em;
+    }
+
+    @media (max-width: 1180px) {
+      .hero,
+      .chapter-detail,
+      .reader-layout,
+      .graph-layout { grid-template-columns: 1fr; }
+
+      .reader-sidebar,
+      .explain-panel { position: relative; top: auto; }
+
+      .chapter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 22px, 1440px); }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .hero,
+      .section { padding: 18px; border-radius: 24px; }
+      .section-header { align-items: flex-start; flex-direction: column; }
+      .hero-stats,
+      .chapter-grid,
+      .scroll-strip { grid-template-columns: 1fr; }
+      .slat { min-height: 70px; writing-mode: horizontal-tb; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="seal">武</span>
+        <span>孙子兵法导读</span>
+      </div>
+      <nav class="nav" aria-label="页面导航">
+        <a href="./index.html">返回首页</a>
+        <a href="#map">本篇骨架</a>
+        <a href="#reader">逐句讲解</a>
+        <a href="#graph">概念图谱</a>
+        <a href="#full-text">篇章全文</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <div>
+            <span class="eyebrow">Chapter 03 · Win Whole</span>
+            <h1>《谋攻篇》结构化导读</h1>
+            <p class="lead">这一篇把胜利标准从“打赢”提升到“全胜”：尽量保全目标、减少破坏、降低消耗。读懂《谋攻篇》，就能看出孙子如何把谋、交、兵、城排出优先级，并把知胜条件收束到知彼知己。</p>
+            <div class="caocao-note"><strong>曹操篇题注</strong>欲攻敌，必先谋。<p><em>今译：</em>想要进攻敌人，必须先从谋略开始。</p></div>
+            <div class="hero-actions">
+              <a class="button primary" href="#reader">进入逐句讲解</a>
+              <a class="button" href="#graph">先看全胜图谱</a>
+            </div>
+          </div>
+          <div class="hero-stats" aria-label="本篇覆盖范围">
+            <div class="stat">
+              <strong>18</strong>
+              <span>逐句精读卡片</span>
+            </div>
+            <div class="stat">
+              <strong>17</strong>
+              <span>谋攻核心概念</span>
+            </div>
+            <div class="stat">
+              <strong>4</strong>
+              <span>阅读层次</span>
+            </div>
+          </div>
+        </div>
+        <aside class="bamboo-panel" aria-label="谋攻篇视觉概念">
+          <div class="scroll-strip">
+            <div class="slat">全国为上</div>
+            <div class="slat">伐谋伐交</div>
+            <div class="slat">其下攻城</div>
+            <div class="slat">知胜有五</div>
+            <div class="slat">知彼知己</div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="map">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Chapter Skeleton</span>
+            <h2>本篇阅读骨架</h2>
+          </div>
+          <p class="section-desc">顺着“全胜”读《谋攻篇》：先确定胜利标准，再排序进攻层级，随后检查君将关系和知胜条件，最后收束到知彼知己。</p>
+        </div>
+        <div class="chapter-grid">
+          <article class="chapter-card active">
+            <span class="chapter-meta">第一层</span>
+            <span class="chapter-title">全胜高于破坏</span>
+            <p>全国、全军、全旅、全卒、全伍都以“全”为上。胜利的质量取决于保全程度。</p>
+          </article>
+          <article class="chapter-card">
+            <span class="chapter-meta">第二层</span>
+            <span class="chapter-title">先伐谋再攻城</span>
+            <p>上兵伐谋，其次伐交，再次伐兵，攻城处于最低层级。越靠前，破坏和成本越低。</p>
+          </article>
+          <article class="chapter-card">
+            <span class="chapter-meta">第三层</span>
+            <span class="chapter-title">兵力与君将关系</span>
+            <p>众寡决定围、攻、分、战、守、避；君主误干预军政，会让军士惑疑、引来败势。</p>
+          </article>
+          <article class="chapter-card">
+            <span class="chapter-meta">第四层</span>
+            <span class="chapter-title">知胜与知彼知己</span>
+            <p>知可战、识众寡、上下同欲、以虞待不虞、将能君不御，最后合成知彼知己。</p>
+          </article>
+        </div>
+        <div class="chapter-detail">
+          <div class="detail-box">
+            <span class="eyebrow">核心问题</span>
+            <h3>什么样的胜利更高级？</h3>
+            <p>高级胜利保全目标、减少消耗，并让对手在谋略、外交和结构压力下屈服。破坏性胜利成本更高，攻城尤其容易拖成灾难。</p>
+          </div>
+          <div class="detail-box">
+            <h3>与前两篇的关系</h3>
+            <p>《计篇》建立胜算模型，《作战篇》建立成本模型，《谋攻篇》继续提出胜利质量模型。能赢、赢得起之后，还要追问能不能以更少破坏取得更完整的目标。</p>
+            <div class="tag-row">
+              <span class="tag">全胜优先</span>
+              <span class="tag">伐谋优先</span>
+              <span class="tag">攻城为下</span>
+              <span class="tag">知彼知己</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="reader">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Sentence Reader</span>
+            <h2>《谋攻篇》逐句讲解</h2>
+          </div>
+          <p class="section-desc">左侧是句子目录，中间是原文、今译与导读，右侧固定显示当前句的结构位置、理解提示和关联概念。曹操注依据维基文库《孙子略解》整理为局部注释。</p>
+        </div>
+        <div class="reader-layout">
+          <aside class="reader-sidebar">
+            <input class="search-box" id="searchInput" type="search" placeholder="搜索原文、导读或关键词">
+            <div class="sentence-nav" id="sentenceNav"></div>
+            <div class="progress-shell">
+              <div class="progress-bar"><span id="progressBar"></span></div>
+              <div class="progress-text" id="progressText">已读 0 / 18</div>
+            </div>
+          </aside>
+          <div class="sentence-list" id="sentenceList"></div>
+          <aside class="explain-panel" id="explainPanel"></aside>
+        </div>
+      </section>
+
+      <section class="section" id="graph">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Concept Graph</span>
+            <h2>全胜与知胜概念图谱</h2>
+          </div>
+          <p class="section-desc">图谱只覆盖《谋攻篇》这一篇。点击节点后，会显示定义、原文出处、关系说明，并可跳回相关句子。</p>
+        </div>
+        <div class="graph-layout">
+          <div class="graph-card">
+            <svg id="conceptSvg" role="img" aria-label="谋攻篇概念图谱"></svg>
+          </div>
+          <aside class="concept-card" id="conceptPanel"></aside>
+        </div>
+      </section>
+
+      <section class="section" id="full-text">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Full Text</span>
+            <h2>《谋攻篇》篇章全文</h2>
+          </div>
+          <p class="section-desc">拆解读完后，可以在这里连续读一遍，把全胜、进攻层级、知胜五条和知彼知己重新合成完整语气。</p>
+        </div>
+        <article class="full-text-card" id="fullText"></article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const bookData = {
+      sentences: [
+        {
+          id: "mougong-01",
+          index: "谋攻篇 01",
+          original: "孙子曰：凡用兵之法，全国为上，破国次之；全军为上，破军次之；全旅为上，破旅次之；全卒为上，破卒次之；全伍为上，破伍次之。",
+          literal: "孙子说：凡是用兵，能完整保全敌国为上，打破敌国次一等；能完整保全敌军、旅、卒、伍，也都高于打破它们。",
+          plain: "开篇先规定胜利标准：越能保全目标，胜利质量越高。孙子把胜利从“击破多少”转向“保全多少”。",
+          structure: "第一段：提出全胜标准。",
+          keywords: ["全国为上", "全胜", "保全"],
+          conceptIds: ["quanSheng", "baoQuan"],
+          tip: "读这一句，要先抓住“全”字。它指向低损耗、高收益的胜利标准。",
+          note: "兴师深入长驱，拒其都邑，绝其内外，敌举国来服，为上；以兵击破得之，为次也。《司马法》曰：“万二千五百人为军。”五百人为旅。自校以上至百人也。百人以下至五人。",
+          noteTranslation: "曹操解释“全”与“破”的差别：让敌国完整归服为上，用兵击破后取得为次；并补充军、旅、卒、伍的大致编制。"
+        },
+        {
+          id: "mougong-02",
+          index: "谋攻篇 02",
+          original: "是故百战百胜，非善之善者也；不战而屈人之兵，善之善者也。",
+          literal: "所以百战百胜，还算不上最高明中的最高明；不经过交战就使敌军屈服，才是最高明中的最高明。",
+          plain: "百战百胜仍然依赖战斗和消耗；不战而屈人之兵，说明对方已在谋略、外交、心理或结构压力下失去主动。",
+          structure: "第一段结论：全胜高于战胜。",
+          keywords: ["百战百胜", "不战而屈", "最高胜利"],
+          conceptIds: ["buZhanErQu", "quanSheng"],
+          tip: "这句很有名，但要和前面的“全”一起读。它讨论的是胜利质量，不只是胜利次数。",
+          note: "未战而敌自屈服。",
+          noteTranslation: "还没有交战，敌人已经自行屈服。"
+        },
+        {
+          id: "mougong-03",
+          index: "谋攻篇 03",
+          original: "故上兵伐谋，其次伐交，其次伐兵，其下攻城。",
+          literal: "所以上等用兵是破坏对方谋划，其次破坏对方外交联盟，再其次攻击对方军队，最低等才是攻城。",
+          plain: "这一句给出进攻层级。越早破坏对手计划和联盟，越能减少正面冲突；攻城排在最后，说明它成本最高、破坏最大。",
+          structure: "第二段：进攻层级排序。",
+          keywords: ["伐谋", "伐交", "攻城为下"],
+          conceptIds: ["faMou", "faJiao", "faBing", "gongCheng"],
+          tip: "把四个层级看成成本曲线：伐谋成本最低，攻城成本最高。",
+          note: "敌始有谋，伐之易也。交，将合也。兵形成也。敌国已收其外粮城守，攻之为下也。",
+          noteTranslation: "曹操解释说，对方谋划刚开始时最容易破坏；伐交处理将要联合的关系；伐兵面对已经成形的兵力；敌国已经收粮守城时，攻城最下。"
+        },
+        {
+          id: "mougong-04",
+          index: "谋攻篇 04",
+          original: "攻城之法，为不得已。修橹轒辒，具器械，三月而后成；距𬮱，又三月而后已。",
+          literal: "攻城的方法，是不得已才使用的。修造大盾、攻城车，准备器械，要三个月才能完成；堆筑攻城土山，又要三个月才结束。",
+          plain: "孙子具体列出攻城准备时间，是为了让读者看见攻城的成本和迟滞。攻城会把时间、器械、人力都锁进去。",
+          structure: "第二段延伸：攻城成本。",
+          keywords: ["不得已", "攻城器械", "时间成本"],
+          conceptIds: ["gongCheng", "chengBen"],
+          tip: "这里和《作战篇》相连：久战会消耗国家，攻城正是最容易拖久的行动。",
+          note: "修，治也。橹，大楯也。轒辒者，轒床也；轒床其下四轮，从中推之至城下也。具，备也。器械者，机关攻守之总名，飞楼云梯之属。距𬮱者，踊土积高而前，以附其城也。",
+          noteTranslation: "曹操逐项解释攻城器具：橹是大盾，轒辒是四轮攻城车，器械泛指攻守机关，距𬮱是堆土逼近城墙。"
+        },
+        {
+          id: "mougong-05",
+          index: "谋攻篇 05",
+          original: "将不胜其忿，而蚁附之，杀士三分之一，而城不拔者，此攻之灾也。",
+          literal: "将领压不住愤怒，让士卒像蚂蚁一样攀附攻城，士卒死伤三分之一而城还攻不下来，这就是攻城的灾害。",
+          plain: "攻城的危险不只在器械和时间，也在将领情绪。愤怒会把低质量决策包装成勇猛，最后用士卒生命付账。",
+          structure: "第二段警告：情绪化攻城。",
+          keywords: ["忿", "蚁附", "攻城之灾"],
+          conceptIds: ["gongCheng", "jiangFen", "chengBen"],
+          tip: "这句提醒读者，攻城为下还因为它容易诱发将领情绪失控。",
+          note: "将忿不待攻器成，而使士卒缘城而上，如蚁之缘墙，必杀伤士卒也。",
+          noteTranslation: "将领愤怒，不等攻城器械完成，就让士卒攀城而上，如蚂蚁爬墙，必然造成大量伤亡。"
+        },
+        {
+          id: "mougong-06",
+          index: "谋攻篇 06",
+          original: "故善用兵者，屈人之兵而非战也，拔人之城而非攻也，毁人之国而非久也。",
+          literal: "所以善于用兵的人，使敌军屈服却不依赖交战，取得敌城却不依赖强攻，制服敌国却不依赖长期暴露军队。",
+          plain: "这一句把“不战而屈”的逻辑展开到军、城、国三个层面：高明用兵者追求低接触、低破坏、低拖延。",
+          structure: "第三段：全胜方法。",
+          keywords: ["屈兵", "拔城", "毁国"],
+          conceptIds: ["quanSheng", "buZhanErQu", "gongCheng"],
+          tip: "这里强调先寻找低代价路径，再考虑高消耗行动。",
+          note: "毁灭人国，不久露师也。",
+          noteTranslation: "制服敌国，也不让军队长期暴露在外。"
+        },
+        {
+          id: "mougong-07",
+          index: "谋攻篇 07",
+          original: "必以全争于天下，故兵不顿而利可全，此谋攻之法也。",
+          literal: "必须用全胜原则争胜于天下，所以军队不会疲顿，利益可以保全，这就是谋攻的方法。",
+          plain: "谋攻的目标，是让胜利成果和己方力量同时保全。全胜是一整套降低损耗的战略方法。",
+          structure: "第三段结论：谋攻之法。",
+          keywords: ["以全争", "兵不顿", "利可全"],
+          conceptIds: ["quanZheng", "quanSheng"],
+          tip: "“全”在这里同时指目标完整、军力完整、利益完整。",
+          note: "不与敌战，而必完全得之，立胜于天下，则不顿兵挫锐也。",
+          noteTranslation: "不直接与敌交战，也能完整取得目标、立胜于天下，军队就不会疲顿受挫。"
+        },
+        {
+          id: "mougong-08",
+          index: "谋攻篇 08",
+          original: "故用兵之法，十则围之，五则攻之，倍则分之。",
+          literal: "所以用兵的方法是：兵力十倍就包围，五倍就进攻，两倍就分割对方。",
+          plain: "这里从全胜原则进入兵力判断。优势越大，行动空间越大；兵力关系决定能围、能攻还是需要分割。",
+          structure: "第四段：众寡用法之一。",
+          keywords: ["十围", "五攻", "倍分"],
+          conceptIds: ["zhongGua", "weiGongFen"],
+          tip: "不要把这些数字看成死规则，它们是在提醒先看力量比例。",
+          note: "以十敌一，则围之。以五敌一，则三术为正，二术为奇。以二敌一，则一术为正，一术为奇。",
+          noteTranslation: "曹操解释兵力优势下的用法：十倍可围，五倍可正奇配合，二倍也要正奇分用。"
+        },
+        {
+          id: "mougong-09",
+          index: "谋攻篇 09",
+          original: "敌则能战之，少则能守之，不若则能避之。",
+          literal: "双方兵力相当，就设法与之作战；兵力较少，就设法防守；不如对方，就设法避开。",
+          plain: "孙子把勇气放回条件判断中。能战、能守、能避，取决于力量差和局势，不能靠意愿硬撑。",
+          structure: "第四段：众寡用法之二。",
+          keywords: ["能战", "能守", "能避"],
+          conceptIds: ["zhongGua", "nengZhanShouBi"],
+          tip: "这句和《计篇》的“校计”相通：行动前先比较双方条件。",
+          note: "己与敌人众等，善者犹当设奇伏以胜之。高壁坚垒，勿与战也。引兵避之也。",
+          noteTranslation: "兵力相当时仍要设奇伏取胜；兵少时坚壁防守；明显不如对方时应引兵避开。"
+        },
+        {
+          id: "mougong-10",
+          index: "谋攻篇 10",
+          original: "故小敌之坚，大敌之擒也。",
+          literal: "所以弱小一方如果只凭坚守硬抗，就会被强大敌人擒获。",
+          plain: "这一句警惕误判。弱小一方如果把坚决当成充分条件，就会把自己送进对方优势里。",
+          structure: "第四段结论：小敌不可硬坚。",
+          keywords: ["小敌", "大敌", "误判"],
+          conceptIds: ["zhongGua", "nengZhanShouBi"],
+          tip: "坚守也需要条件。缺少条件时，坚守会变成被擒的前奏。",
+          note: "小不能当大也。",
+          noteTranslation: "弱小者不能硬挡强大者。"
+        },
+        {
+          id: "mougong-11",
+          index: "谋攻篇 11",
+          original: "夫将者，国之辅也。辅周则国必强，辅隙则国必弱。",
+          literal: "将领是国家的辅佐。辅佐周密，国家就会强；辅佐有缝隙，国家就会弱。",
+          plain: "孙子从兵力转到君将关系。将领属于国家能力的一部分；将领系统是否周密，会影响国家强弱。",
+          structure: "第五段：将领是国家辅佐。",
+          keywords: ["国之辅", "辅周", "辅隙"],
+          conceptIds: ["jiangFu", "junJiang"],
+          tip: "这里为后面的“君患三”做铺垫：君主与军队的关系会直接影响胜负。",
+          note: "将周密，谋不泄也。形见于外也。",
+          noteTranslation: "将领周密，谋略不会泄露；辅佐有隙，弱点就会显露在外。"
+        },
+        {
+          id: "mougong-12",
+          index: "谋攻篇 12",
+          original: "故君之所以患于军者三：不知军之不可以进而谓之进，不知军之不可以退而谓之退，是为縻军。",
+          literal: "所以君主给军队造成祸患有三种：不知道军队不能前进却命令前进，不知道军队不能后退却命令后退，这叫束缚军队。",
+          plain: "第一种问题是君主不懂现场条件，却直接干预进退。军队被不合时宜的命令绑住，就失去临场判断。",
+          structure: "第六段：君患之一。",
+          keywords: ["君患", "縻军", "进退"],
+          conceptIds: ["junHuan", "miJun"],
+          tip: "这句讨论指挥边界：不理解现场，却控制现场，会制造失败。",
+          note: "縻，御也。",
+          noteTranslation: "“縻”是束缚、驾御的意思。"
+        },
+        {
+          id: "mougong-13",
+          index: "谋攻篇 13",
+          original: "不知三军之事，而同三军之政，则军士惑矣。",
+          literal: "不了解军队事务，却用治理普通政务的方式处理军队事务，军士就会迷惑。",
+          plain: "第二种问题是把军队当成普通行政系统来管。军队有自己的秩序、节奏和纪律，外行治理会让士卒困惑。",
+          structure: "第六段：君患之二。",
+          keywords: ["三军之事", "同三军之政", "惑"],
+          conceptIds: ["junHuan", "junZhengShi"],
+          tip: "这里强调制度边界：军政有军政的规则，不能机械套用日常行政。",
+          note: "军容不入国，国容不入军，礼不可以治兵也。",
+          noteTranslation: "军中秩序不能直接套用国家礼制，治理军队不能只靠礼法。"
+        },
+        {
+          id: "mougong-14",
+          index: "谋攻篇 14",
+          original: "不知三军之权，而同三军之任，则军士疑矣。",
+          literal: "不了解军队权变，却用同样方式任用军中职责，军士就会疑虑。",
+          plain: "第三种问题是不了解军中权变与职责分配。任用失当会让军士怀疑命令来源和行动逻辑。",
+          structure: "第六段：君患之三。",
+          keywords: ["三军之权", "任", "疑"],
+          conceptIds: ["junHuan", "renQuan"],
+          tip: "军队需要因时因势配置职责。任用不当，疑虑会在组织内部扩散。",
+          note: "不得其人也。",
+          noteTranslation: "没有把合适的人放在合适的位置。"
+        },
+        {
+          id: "mougong-15",
+          index: "谋攻篇 15",
+          original: "三军既惑且疑，则诸侯之难至矣，是谓乱军引胜。",
+          literal: "三军既迷惑又疑虑，诸侯造成的危难就会到来，这叫扰乱自己的军队并把胜利送给敌人。",
+          plain: "君主干预失当，会把内部混乱转化为外部机会。军士惑疑，外部敌人就有可乘之机。",
+          structure: "第六段结论：乱军引胜。",
+          keywords: ["惑疑", "诸侯之难", "乱军引胜"],
+          conceptIds: ["luanJun", "junHuan"],
+          tip: "这句和《作战篇》的“诸侯乘弊”呼应：内部失序会引来外部风险。",
+          note: "引，夺也。",
+          noteTranslation: "“引”在这里有夺取、引走的意思。"
+        },
+        {
+          id: "mougong-16",
+          index: "谋攻篇 16",
+          original: "故知胜有五：知可以战与不可以战者胜，识众寡之用者胜，上下同欲者胜，以虞待不虞者胜，将能而君不御者胜。",
+          literal: "所以知道胜利有五条：知道可战与不可战的会胜；懂得众寡兵力用法的会胜；上下同心同欲的会胜；以有准备等待无准备的会胜；将领有能力而君主不横加干预的会胜。",
+          plain: "五条知胜条件，把前文全部收拢：战与不战、兵力用法、组织意志、准备程度、君将边界。",
+          structure: "第七段：知胜五条。",
+          keywords: ["知胜有五", "上下同欲", "君不御"],
+          conceptIds: ["zhiShengWuTiao", "junChenTongYu", "junBuYu"],
+          tip: "这一句是《谋攻篇》的检查表，可逐条回看前面的全胜、众寡和君患。",
+          note: "君臣同欲。《司马法》曰：“进退惟时，无曰寡人”。",
+          noteTranslation: "上下同欲，就是君臣目标一致；《司马法》强调进退要看时机，不能只凭君主个人意志。"
+        },
+        {
+          id: "mougong-17",
+          index: "谋攻篇 17",
+          original: "此五者，知胜之道也。",
+          literal: "这五条，就是知道胜利的方法。",
+          plain: "孙子把胜利从结果拉回前置条件。能否胜，先看这五条是否具备。",
+          structure: "第七段结论：知胜之道。",
+          keywords: ["知胜", "胜道", "条件"],
+          conceptIds: ["zhiShengWuTiao"],
+          tip: "读到这里，可以把五条当作本篇第二张检查表。",
+          note: "此上五事也。",
+          noteTranslation: "曹操把上面五条概括为知胜的五件事。"
+        },
+        {
+          id: "mougong-18",
+          index: "谋攻篇 18",
+          original: "故曰：知彼知己，百战不殆；不知彼而知己，一胜一负；不知彼不知己，每战必殆。",
+          literal: "所以说：了解对方也了解自己，百战都不会陷入危险；不了解对方但了解自己，胜负各半；既不了解对方也不了解自己，每战都会危险。",
+          plain: "全篇最后收束到知彼知己。全胜、伐谋、众寡、君将和知胜五条，都依赖对敌我双方真实情况的判断。",
+          structure: "全篇结论：知彼知己。",
+          keywords: ["知彼知己", "百战不殆", "胜负"],
+          conceptIds: ["zhiBiZhiJi", "zhiShengWuTiao"],
+          tip: "这句不要单独背。它是《谋攻篇》前面所有判断条件的总出口。"
+        }
+      ],
+      concepts: [
+        { id: "mougong", label: "谋攻", x: 50, y: 8, radius: 24, quote: "此谋攻之法也。", definition: "《谋攻篇》的主题入口：用谋略、外交、兵力判断和君将边界降低取胜成本。", related: ["quanSheng", "faMou", "zhiBiZhiJi"] },
+        { id: "quanSheng", label: "全胜", x: 50, y: 24, radius: 31, quote: "全国为上，破国次之。", definition: "尽量完整取得目标，减少破坏和消耗。它规定了《谋攻篇》的最高胜利标准。", related: ["baoQuan", "buZhanErQu", "quanZheng"] },
+        { id: "baoQuan", label: "保全", x: 28, y: 24, radius: 18, quote: "全军为上，破军次之。", definition: "用“全”衡量胜利质量：保全越多，胜利越高级。", related: ["quanSheng"] },
+        { id: "buZhanErQu", label: "不战而屈", x: 72, y: 24, radius: 20, quote: "不战而屈人之兵。", definition: "通过谋略、外交和结构优势使对手屈服，避免正面战斗消耗。", related: ["quanSheng", "faMou"] },
+        { id: "faMou", label: "伐谋", x: 22, y: 42, radius: 18, quote: "上兵伐谋。", definition: "破坏对方谋划，是进攻层级中的最高选择。", related: ["faJiao", "buZhanErQu"] },
+        { id: "faJiao", label: "伐交", x: 38, y: 42, radius: 17, quote: "其次伐交。", definition: "破坏对方联盟和外交连接，避免敌势合成。", related: ["faMou", "faBing"] },
+        { id: "faBing", label: "伐兵", x: 54, y: 42, radius: 17, quote: "其次伐兵。", definition: "对已经成形的敌军进行打击，成本高于伐谋伐交。", related: ["gongCheng"] },
+        { id: "gongCheng", label: "攻城", x: 72, y: 44, radius: 22, quote: "其下攻城。", definition: "进攻层级中的最低选择，通常意味着高时间成本、高器械成本和高伤亡。", related: ["chengBen", "jiangFen"] },
+        { id: "chengBen", label: "攻城成本", x: 88, y: 52, radius: 16, quote: "三月而后成。", definition: "攻城会占用时间、器械和士卒生命，是《谋攻篇》反复压低的成本。", related: ["gongCheng"] },
+        { id: "jiangFen", label: "将忿", x: 75, y: 62, radius: 15, quote: "将不胜其忿。", definition: "将领情绪失控，会推动低质量攻城，造成士卒伤亡。", related: ["gongCheng"] },
+        { id: "quanZheng", label: "以全争", x: 50, y: 58, radius: 21, quote: "必以全争于天下。", definition: "用全胜原则争胜，让军力和利益尽量完整保留。", related: ["quanSheng"] },
+        { id: "zhongGua", label: "众寡", x: 24, y: 66, radius: 20, quote: "十则围之，五则攻之。", definition: "兵力比例决定围、攻、分、战、守、避的行动选择。", related: ["weiGongFen", "nengZhanShouBi"] },
+        { id: "weiGongFen", label: "围攻分", x: 12, y: 80, radius: 15, quote: "十则围之，五则攻之，倍则分之。", definition: "优势兵力下的三类动作：包围、进攻、分割。", related: ["zhongGua"] },
+        { id: "nengZhanShouBi", label: "战守避", x: 34, y: 82, radius: 16, quote: "敌则能战之，少则能守之，不若则能避之。", definition: "兵力条件不足时，行动要从战转向守或避。", related: ["zhongGua"] },
+        { id: "jiangFu", label: "国之辅", x: 50, y: 76, radius: 17, quote: "夫将者，国之辅也。", definition: "将领是国家能力的一部分，辅佐周密则国家强，辅佐有隙则国家弱。", related: ["junJiang", "junHuan"] },
+        { id: "junJiang", label: "君将关系", x: 62, y: 76, radius: 17, quote: "将能而君不御者胜。", definition: "君主与将领之间需要边界清楚，将领能任事，君主不乱御。", related: ["junHuan", "junBuYu"] },
+        { id: "junHuan", label: "君患三", x: 72, y: 74, radius: 19, quote: "君之所以患于军者三。", definition: "君主不了解军队进退、军政和权变，会造成縻军、军士惑疑和乱军引胜。", related: ["miJun", "luanJun"] },
+        { id: "miJun", label: "縻军", x: 84, y: 70, radius: 14, quote: "是为縻军。", definition: "不懂现场而命令进退，等于束缚军队。", related: ["junHuan"] },
+        { id: "junZhengShi", label: "军政事", x: 86, y: 82, radius: 14, quote: "军士惑矣。", definition: "不了解军中事务和军政秩序，会让士卒迷惑。", related: ["junHuan"] },
+        { id: "renQuan", label: "任权", x: 70, y: 90, radius: 14, quote: "军士疑矣。", definition: "不了解军中权变和职责任用，会让士卒疑虑。", related: ["junHuan"] },
+        { id: "luanJun", label: "乱军引胜", x: 84, y: 92, radius: 16, quote: "是谓乱军引胜。", definition: "内部惑疑会引来外部危难，相当于把胜机送给敌方。", related: ["junHuan"] },
+        { id: "zhiShengWuTiao", label: "知胜五条", x: 48, y: 92, radius: 21, quote: "故知胜有五。", definition: "可战与不可战、众寡之用、上下同欲、以虞待不虞、将能君不御五条胜利条件。", related: ["junChenTongYu", "junBuYu", "zhiBiZhiJi"] },
+        { id: "junChenTongYu", label: "上下同欲", x: 36, y: 94, radius: 14, quote: "上下同欲者胜。", definition: "君臣、上下目标一致，组织才能共同承受行动代价。", related: ["zhiShengWuTiao"] },
+        { id: "junBuYu", label: "君不御", x: 60, y: 94, radius: 14, quote: "将能而君不御者胜。", definition: "将领有能力时，君主不乱加干预，才能发挥现场判断。", related: ["zhiShengWuTiao", "junJiang"] },
+        { id: "zhiBiZhiJi", label: "知彼知己", x: 50, y: 108, radius: 23, quote: "知彼知己，百战不殆。", definition: "全篇收束：敌我双方真实情况的判断，是全胜、伐谋、知胜的共同基础。", related: ["zhiShengWuTiao", "quanSheng"] }
+      ],
+      links: [
+        { source: "mougong", target: "quanSheng", relation: "提出" },
+        { source: "quanSheng", target: "baoQuan", relation: "强调" },
+        { source: "quanSheng", target: "buZhanErQu", relation: "高阶形态" },
+        { source: "buZhanErQu", target: "faMou", relation: "优先走向" },
+        { source: "faMou", target: "faJiao", relation: "其次" },
+        { source: "faJiao", target: "faBing", relation: "再次" },
+        { source: "faBing", target: "gongCheng", relation: "最低" },
+        { source: "gongCheng", target: "chengBen", relation: "产生" },
+        { source: "gongCheng", target: "jiangFen", relation: "诱发" },
+        { source: "quanSheng", target: "quanZheng", relation: "落实为" },
+        { source: "quanZheng", target: "zhongGua", relation: "进入判断" },
+        { source: "zhongGua", target: "weiGongFen", relation: "优势用法" },
+        { source: "zhongGua", target: "nengZhanShouBi", relation: "条件用法" },
+        { source: "mougong", target: "jiangFu", relation: "转入" },
+        { source: "jiangFu", target: "junJiang", relation: "依赖" },
+        { source: "junJiang", target: "junHuan", relation: "失衡为" },
+        { source: "junHuan", target: "miJun", relation: "第一患" },
+        { source: "junHuan", target: "junZhengShi", relation: "第二患" },
+        { source: "junHuan", target: "renQuan", relation: "第三患" },
+        { source: "junHuan", target: "luanJun", relation: "导致" },
+        { source: "luanJun", target: "zhiShengWuTiao", relation: "反面提示" },
+        { source: "zhiShengWuTiao", target: "junChenTongYu", relation: "包含" },
+        { source: "zhiShengWuTiao", target: "junBuYu", relation: "包含" },
+        { source: "zhiShengWuTiao", target: "zhiBiZhiJi", relation: "收束到" },
+        { source: "zhiBiZhiJi", target: "quanSheng", relation: "支撑" }
+      ],
+      fullText: [
+        "孙子曰：凡用兵之法，全国为上，破国次之；全军为上，破军次之；全旅为上，破旅次之；全卒为上，破卒次之；全伍为上，破伍次之。是故百战百胜，非善之善者也；不战而屈人之兵，善之善者也。",
+        "故上兵伐谋，其次伐交，其次伐兵，其下攻城。攻城之法，为不得已。修橹轒辒，具器械，三月而后成；距𬮱，又三月而后已。将不胜其忿，而蚁附之，杀士三分之一，而城不拔者，此攻之灾也。",
+        "故善用兵者，屈人之兵而非战也，拔人之城而非攻也，毁人之国而非久也，必以全争于天下，故兵不顿而利可全，此谋攻之法也。",
+        "故用兵之法，十则围之，五则攻之，倍则分之，敌则能战之，少则能守之，不若则能避之。故小敌之坚，大敌之擒也。",
+        "夫将者，国之辅也。辅周则国必强，辅隙则国必弱。",
+        "故君之所以患于军者三：不知军之不可以进而谓之进，不知军之不可以退而谓之退，是为縻军；不知三军之事，而同三军之政，则军士惑矣；不知三军之权，而同三军之任，则军士疑矣。三军既惑且疑，则诸侯之难至矣，是谓乱军引胜。",
+        "故知胜有五：知可以战与不可以战者胜，识众寡之用者胜，上下同欲者胜，以虞待不虞者胜，将能而君不御者胜。此五者，知胜之道也。",
+        "故曰：知彼知己，百战不殆；不知彼而知己，一胜一负；不知彼不知己，每战必殆。"
+      ]
+    };
+
+    const state = {
+      activeSentence: "mougong-01",
+      activeConcept: "quanSheng",
+      read: new Set(),
+      favorites: new Set(),
+      query: ""
+    };
+
+    const annotationSource = "维基文库《孙子略解》";
+    const $ = (selector) => document.querySelector(selector);
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function highlight(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return safe.replace(new RegExp(escapedQuery, "gi"), (match) => `<mark>${match}</mark>`);
+    }
+
+    function getConcept(id) {
+      return bookData.concepts.find((concept) => concept.id === id);
+    }
+
+    function getFocusedConceptIds() {
+      const focused = new Set([state.activeConcept]);
+      bookData.links.forEach((link) => {
+        if (link.source === state.activeConcept) focused.add(link.target);
+        if (link.target === state.activeConcept) focused.add(link.source);
+      });
+      return focused;
+    }
+
+    function scrollToElement(id, block = "start") {
+      requestAnimationFrame(() => {
+        const element = document.getElementById(id);
+        if (!element) return;
+        const rect = element.getBoundingClientRect();
+        const offset = block === "center"
+          ? rect.top + window.pageYOffset - (window.innerHeight / 2) + (rect.height / 2)
+          : rect.top + window.pageYOffset - 78;
+        window.scrollTo({ top: Math.max(0, offset), behavior: "smooth" });
+      });
+    }
+
+    function scrollToSentence(id) {
+      scrollToElement(id, "center");
+    }
+
+    function jumpToSentence(id) {
+      state.query = "";
+      const searchInput = $("#searchInput");
+      if (searchInput) searchInput.value = "";
+      setActiveSentence(id, true);
+      scrollToElement("reader");
+    }
+
+    function sentenceMatches(sentence) {
+      if (!state.query) return true;
+      const haystack = [sentence.original, sentence.literal, sentence.plain, sentence.structure, sentence.keywords.join(" ")].join(" ");
+      return haystack.toLowerCase().includes(state.query.toLowerCase());
+    }
+
+    function renderReader() {
+      const sentences = bookData.sentences.filter(sentenceMatches);
+      const activeSentence = bookData.sentences.find((sentence) => sentence.id === state.activeSentence) || bookData.sentences[0];
+
+      $("#sentenceNav").innerHTML = bookData.sentences.map((sentence) => `
+        <button class="${sentence.id === state.activeSentence ? "active" : ""}" data-sentence="${sentence.id}" type="button">
+          ${sentence.index} · ${sentence.keywords.slice(0, 2).join(" / ")}
+        </button>
+      `).join("") + `
+        <button data-section-jump="graph" type="button">概念图谱</button>
+        <button data-section-jump="full-text" type="button">篇章全文</button>
+      `;
+
+      $("#sentenceList").innerHTML = sentences.map((sentence) => `
+        <article class="sentence-card ${sentence.id === state.activeSentence ? "active" : ""}" id="${sentence.id}">
+          <div class="sentence-head">
+            <span class="sentence-index">${sentence.index}</span>
+            <button class="favorite ${state.favorites.has(sentence.id) ? "active" : ""}" data-favorite="${sentence.id}" type="button" aria-label="收藏这句">★</button>
+          </div>
+          <div class="original">${highlight(sentence.original, state.query)}</div>
+          <div class="translation">${highlight(sentence.literal, state.query)}</div>
+          ${sentence.note ? `<div class="caocao-note"><strong>曹操注</strong>${highlight(sentence.note, state.query)}${sentence.noteTranslation ? `<p><em>今译：</em>${highlight(sentence.noteTranslation, state.query)}</p>` : ""}</div>` : ""}
+          <p class="plain">${highlight(sentence.plain, state.query)}</p>
+          <div class="tag-row">${sentence.keywords.map((keyword) => `<span class="tag">${highlight(keyword, state.query)}</span>`).join("")}</div>
+        </article>
+      `).join("") || `<div class="detail-box"><h3>没有匹配内容</h3><p>换一个关键词试试，比如“全胜”“伐谋”“知彼”。</p></div>`;
+
+      $("#sentenceNav").querySelectorAll("[data-sentence]").forEach((button) => {
+        button.addEventListener("click", () => setActiveSentence(button.dataset.sentence, true));
+      });
+
+      $("#sentenceNav").querySelectorAll("[data-section-jump]").forEach((button) => {
+        button.addEventListener("click", () => scrollToElement(button.dataset.sectionJump));
+      });
+
+      $("#sentenceList").querySelectorAll(".sentence-card").forEach((card) => {
+        card.addEventListener("click", (event) => {
+          if (event.target.closest("[data-favorite]")) return;
+          if (window.getSelection()?.toString().trim()) return;
+          setActiveSentence(card.id);
+        });
+      });
+
+      $("#sentenceList").querySelectorAll("[data-favorite]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const id = button.dataset.favorite;
+          if (state.favorites.has(id)) state.favorites.delete(id);
+          else state.favorites.add(id);
+          renderReader();
+        });
+      });
+
+      renderExplainPanel(activeSentence);
+      updateProgress();
+    }
+
+    function setActiveSentence(id, shouldScroll = false) {
+      state.activeSentence = id;
+      state.read.add(id);
+      const sentence = bookData.sentences.find((item) => item.id === id);
+      if (sentence?.conceptIds?.[0]) {
+        state.activeConcept = sentence.conceptIds[0];
+        renderGraph();
+        renderConceptPanel();
+      }
+      renderReader();
+      if (shouldScroll) scrollToSentence(id);
+    }
+
+    function renderExplainPanel(sentence) {
+      const conceptTags = sentence.conceptIds
+        .map((id) => bookData.concepts.find((concept) => concept.id === id))
+        .filter(Boolean)
+        .map((concept) => `<button class="tag" data-concept-jump="${concept.id}" type="button">${concept.label}</button>`)
+        .join("");
+
+      $("#explainPanel").innerHTML = `
+        <h3>当前句怎么读</h3>
+        <div class="explain-block">
+          <h4>结构位置</h4>
+          <p>${escapeHtml(sentence.structure)}</p>
+        </div>
+        <div class="explain-block">
+          <h4>理解提示</h4>
+          <p>${escapeHtml(sentence.tip)}</p>
+        </div>
+        <div class="explain-block">
+          <h4>关联概念</h4>
+          <div class="tag-row">${conceptTags}</div>
+        </div>
+        ${sentence.note ? `
+        <div class="explain-block">
+          <h4>曹操注</h4>
+          <p>${escapeHtml(sentence.note)}</p>
+          ${sentence.noteTranslation ? `<p style="margin-top: 8px;"><strong>今译：</strong>${escapeHtml(sentence.noteTranslation)}</p>` : ""}
+          <p style="margin-top: 8px; color: var(--muted);">来源：${annotationSource}</p>
+        </div>` : ""}
+        <div class="explain-block">
+          <h4>学习状态</h4>
+          <p>已收藏 ${state.favorites.size} 句，已读 ${state.read.size} 句。当前为前端模拟状态。</p>
+        </div>
+      `;
+
+      $("#explainPanel").querySelectorAll("[data-concept-jump]").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.activeConcept = button.dataset.conceptJump;
+          renderGraph();
+          renderConceptPanel();
+          scrollToElement("graph");
+        });
+      });
+    }
+
+    function updateProgress() {
+      const total = bookData.sentences.length;
+      const read = state.read.size;
+      const percent = Math.round((read / total) * 100);
+      $("#progressBar").style.width = `${percent}%`;
+      $("#progressText").textContent = `已读 ${read} / ${total} · 收藏 ${state.favorites.size} 句`;
+    }
+
+    function renderGraph() {
+      const svg = $("#conceptSvg");
+      const width = svg.clientWidth || 800;
+      const height = svg.clientHeight || 540;
+      const scaleX = width / 100;
+      const scaleY = height / 116;
+      const focusedConceptIds = getFocusedConceptIds();
+
+      svg.innerHTML = `
+        <defs>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L0,6 L9,3 z" fill="rgba(64,55,45,0.32)"></path>
+          </marker>
+        </defs>
+        <g class="links">
+          ${bookData.links.map((link) => {
+            const source = getConcept(link.source);
+            const target = getConcept(link.target);
+            const isFocused = link.source === state.activeConcept || link.target === state.activeConcept;
+            return `<line class="link ${isFocused ? "" : "dimmed"}" x1="${source.x * scaleX}" y1="${source.y * scaleY}" x2="${target.x * scaleX}" y2="${target.y * scaleY}" marker-end="url(#arrow)"></line>`;
+          }).join("")}
+        </g>
+        <g class="link-labels">
+          ${bookData.links.map((link) => {
+            const source = getConcept(link.source);
+            const target = getConcept(link.target);
+            const x = ((source.x + target.x) / 2) * scaleX;
+            const y = ((source.y + target.y) / 2) * scaleY;
+            const isFocused = link.source === state.activeConcept || link.target === state.activeConcept;
+            return `<text class="link-label ${isFocused ? "" : "dimmed"}" x="${x}" y="${y}">${link.relation}</text>`;
+          }).join("")}
+        </g>
+        <g class="nodes">
+          ${bookData.concepts.map((concept) => `
+            <g class="node ${focusedConceptIds.has(concept.id) ? "" : "dimmed"}" data-concept="${concept.id}" transform="translate(${concept.x * scaleX}, ${concept.y * scaleY})">
+              <circle r="${concept.radius}" ${concept.id === state.activeConcept ? 'style="fill: #a33a28; stroke: #7b2419;"' : ""}></circle>
+              <text ${concept.id === state.activeConcept ? 'style="fill: #fffaf0;"' : ""}>${concept.label}</text>
+            </g>
+          `).join("")}
+        </g>
+      `;
+
+      svg.querySelectorAll("[data-concept]").forEach((node) => {
+        node.addEventListener("click", () => {
+          state.activeConcept = node.dataset.concept;
+          renderGraph();
+          renderConceptPanel();
+        });
+      });
+    }
+
+    function renderConceptPanel() {
+      const concept = bookData.concepts.find((item) => item.id === state.activeConcept) || bookData.concepts[0];
+      const relatedSentences = bookData.sentences.filter((sentence) => sentence.conceptIds.includes(concept.id));
+      const relationItems = bookData.links
+        .filter((link) => link.source === concept.id || link.target === concept.id)
+        .map((link) => {
+          const source = getConcept(link.source);
+          const target = getConcept(link.target);
+          return `<div class="relation-item">${source.label} <strong>${link.relation}</strong> ${target.label}</div>`;
+        })
+        .join("");
+
+      $("#conceptPanel").innerHTML = `
+        <span class="eyebrow">Concept Node</span>
+        <h3>${escapeHtml(concept.label)}</h3>
+        <p>${escapeHtml(concept.definition)}</p>
+        <div class="quote">${escapeHtml(concept.quote)}</div>
+        <h4>关系说明</h4>
+        <div class="relation-list">${relationItems || "<div class=\"relation-item\">暂无关系数据。</div>"}</div>
+        <h4>关联概念</h4>
+        <div class="tag-row">
+          ${concept.related.map((id) => {
+            const related = getConcept(id);
+            return related ? `<button class="tag" data-related="${related.id}" type="button">${escapeHtml(related.label)}</button>` : "";
+          }).join("")}
+        </div>
+        <h4 style="margin-top: 22px;">关联原文</h4>
+        <div class="related-list">
+          ${relatedSentences.map((sentence) => `<button data-sentence-jump="${sentence.id}" type="button">${sentence.index} · ${escapeHtml(sentence.original)}</button>`).join("") || "<p>当前概念没有直接对应句。</p>"}
+        </div>
+      `;
+
+      $("#conceptPanel").querySelectorAll("[data-related]").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.activeConcept = button.dataset.related;
+          renderGraph();
+          renderConceptPanel();
+        });
+      });
+
+      $("#conceptPanel").querySelectorAll("[data-sentence-jump]").forEach((button) => {
+        button.addEventListener("click", () => jumpToSentence(button.dataset.sentenceJump));
+      });
+    }
+
+    function renderFullText() {
+      $("#fullText").innerHTML = bookData.fullText.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("");
+    }
+
+    function setupSearch() {
+      $("#searchInput").addEventListener("input", (event) => {
+        state.query = event.target.value.trim();
+        renderReader();
+      });
+    }
+
+    function init() {
+      state.read.add(state.activeSentence);
+      renderReader();
+      renderGraph();
+      renderConceptPanel();
+      renderFullText();
+      setupSearch();
+      window.addEventListener("resize", renderGraph);
+    }
+
+    init();
+  </script>
+</body>
+</html>

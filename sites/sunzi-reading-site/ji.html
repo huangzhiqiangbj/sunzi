@@ -337,8 +337,8 @@
 
     .chapter-grid {
       display: grid;
-      grid-template-columns: repeat(13, minmax(76px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .chapter-card {
@@ -901,10 +901,11 @@
         <span>孙子兵法导读</span>
       </div>
       <nav class="nav" aria-label="页面导航">
-        <a href="#map">十三篇地图</a>
+        <a href="./index.html">返回首页</a>
+        <a href="#map">本篇骨架</a>
         <a href="#reader">逐句讲解</a>
         <a href="#graph">概念图谱</a>
-        <a href="#full-text">全文阅读</a>
+        <a href="#full-text">篇章全文</a>
       </nav>
     </header>
 
@@ -912,26 +913,27 @@
       <section class="hero" id="home">
         <div class="hero-copy">
           <div>
-            <span class="eyebrow">Structured Reading Workspace</span>
-            <h1>《孙子兵法》结构化导读</h1>
-            <p class="lead">一个面向细读的工作台：逐句读完《计篇》，同步看到白话解释、结构位置、关键词和概念关系。先解决能读、读懂、读完，再逐步提升视觉表现。</p>
+            <span class="eyebrow">Chapter 01 · Strategic Calculation</span>
+            <h1>《计篇》结构化导读</h1>
+            <p class="lead">这一篇是全书入口：先把战争放到国家存亡的层面，再用五事、七计、势、诡道和庙算组成战前判断闭环。读懂《计篇》，就知道《孙子兵法》首先不是讲奇谋，而是讲先算后动。</p>
+            <div class="caocao-note"><strong>曹操篇题注</strong>计者，选将、量敌、度地、料卒，计于庙堂也。<p><em>今译：</em>计，就是在庙堂上预先谋划：选择将领、衡量敌情、审度地形、估量士卒。</p></div>
             <div class="hero-actions">
-              <a class="button primary" href="#reader">从《计篇》开始试读</a>
-              <a class="button" href="#map">先看全书结构</a>
+              <a class="button primary" href="#reader">进入逐句讲解</a>
+              <a class="button" href="#graph">先看计篇图谱</a>
             </div>
           </div>
           <div class="hero-stats" aria-label="原型覆盖范围">
             <div class="stat">
-              <strong>13</strong>
-              <span>篇章全局地图</span>
-            </div>
-            <div class="stat">
               <strong>20</strong>
-              <span>《计篇》完整解读</span>
+              <span>逐句精读卡片</span>
             </div>
             <div class="stat">
               <strong>31</strong>
               <span>概念与判断节点</span>
+            </div>
+            <div class="stat">
+              <strong>4</strong>
+              <span>阅读层次</span>
             </div>
           </div>
         </div>
@@ -949,22 +951,47 @@
       <section class="section" id="map">
         <div class="section-header">
           <div>
-            <span class="eyebrow">Book Map</span>
-            <h2>十三篇地图</h2>
+            <span class="eyebrow">Chapter Skeleton</span>
+            <h2>本篇阅读骨架</h2>
           </div>
-          <p class="section-desc">每张卡片只保留一个“核心问题”。先知道每篇在问什么，再进入原文，会比直接从古文开读轻很多。</p>
+          <p class="section-desc">顺着“先算后动”读《计篇》：先确认战争是国之大事，再用五事列变量、七计做比较，随后理解造势与诡道，最后回到庙算多寡。</p>
         </div>
-        <div class="chapter-grid" id="chapterGrid"></div>
+        <div class="chapter-grid chapter-skeleton-grid">
+          <article class="chapter-card active">
+            <span class="chapter-meta">第一层</span>
+            <span class="chapter-title">慎战起点</span>
+            <p>战争关乎死生存亡，所以第一句先规定最高边界：不能用行动掩盖判断不足。</p>
+          </article>
+          <article class="chapter-card">
+            <span class="chapter-meta">第二层</span>
+            <span class="chapter-title">五事框架</span>
+            <p>道、天、地、将、法，把胜负拆成共同意志、时机、空间、领导和制度五类变量。</p>
+          </article>
+          <article class="chapter-card">
+            <span class="chapter-meta">第三层</span>
+            <span class="chapter-title">七计比较</span>
+            <p>把五事转成双方比较问题：谁更有道、谁更得天时地利、谁训练和赏罚更明。</p>
+          </article>
+          <article class="chapter-card">
+            <span class="chapter-meta">第四层</span>
+            <span class="chapter-title">势与诡道</span>
+            <p>胜算判断通过后，才进入造势和诡道；诡道不是孤立骗术，而是服务于庙算。</p>
+          </article>
+        </div>
         <div class="chapter-detail">
-          <div class="detail-box" id="chapterFocus"></div>
           <div class="detail-box">
-            <h3>全书的阅读骨架</h3>
-            <p>先判断能不能打，再设计如何打；先创造胜势，再进入交锋；先理解组织、地形和情报，再讨论具体行动。这个原型把《孙子兵法》处理为一套层层推进的判断系统。</p>
+            <span class="eyebrow">核心问题</span>
+            <h3>能不能打，凭什么胜？</h3>
+            <p>《计篇》把“要不要行动”转化为可检查的胜负条件。它要求先有判断框架，再谈造势、权变和出其不意。</p>
+          </div>
+          <div class="detail-box">
+            <h3>与后续篇章的关系</h3>
+            <p>《计篇》提供全书的判断入口：作战篇接着核算成本，谋攻篇讨论低代价取胜，军形、兵势、虚实则把“胜算”继续展开为“不败、势能和主动权”。</p>
             <div class="tag-row">
-              <span class="tag">判断优先于行动</span>
-              <span class="tag">胜势优先于交战</span>
-              <span class="tag">结构优先于名句</span>
-              <span class="tag">概念优先于翻译</span>
+              <span class="tag">慎战是边界</span>
+              <span class="tag">五事是变量</span>
+              <span class="tag">七计是比较</span>
+              <span class="tag">庙算是结论</span>
             </div>
           </div>
         </div>
@@ -984,7 +1011,7 @@
             <div class="sentence-nav" id="sentenceNav"></div>
             <div class="progress-shell">
               <div class="progress-bar"><span id="progressBar"></span></div>
-              <div class="progress-text" id="progressText">已读 0 / 10</div>
+              <div class="progress-text" id="progressText">已读 0 / 20</div>
             </div>
           </aside>
           <div class="sentence-list" id="sentenceList"></div>
@@ -996,9 +1023,9 @@
         <div class="section-header">
           <div>
             <span class="eyebrow">Concept Graph</span>
-            <h2>概念图谱</h2>
+            <h2>计篇概念图谱</h2>
           </div>
-          <p class="section-desc">先用《计篇》的“五事七计”做基础图谱。点击节点会显示定义、原文出处和关联句，后续可扩展到十三篇全书。</p>
+          <p class="section-desc">图谱只覆盖《计篇》这一篇。点击节点后，会显示定义、原文出处、关系说明，并可跳回相关句子。</p>
         </div>
         <div class="graph-layout">
           <div class="graph-card">
@@ -1722,14 +1749,30 @@
       });
     }
 
+    function handleInitialHash() {
+      const sentenceId = decodeURIComponent(window.location.hash.slice(1));
+      if (!sentenceId) return;
+      const hasSentence = bookData.sentences.some((sentence) => sentence.id === sentenceId);
+      if (!hasSentence) return;
+      state.query = "";
+      setActiveSentence(sentenceId, false);
+      requestAnimationFrame(() => {
+        const element = document.getElementById(sentenceId);
+        if (!element) return;
+        const rect = element.getBoundingClientRect();
+        const top = rect.top + window.pageYOffset - (window.innerHeight / 2) + (rect.height / 2);
+        window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+      });
+    }
+
     function init() {
       state.read.add(state.activeSentence);
-      renderChapters();
       renderReader();
       renderGraph();
       renderConceptPanel();
       renderFullText();
       setupSearch();
+      handleInitialHash();
       window.addEventListener("resize", renderGraph);
     }
 

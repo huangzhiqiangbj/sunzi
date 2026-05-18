@@ -21,7 +21,7 @@ http://localhost:4173
 
 - `index.html`：新首页，提供读法说明、总章篇和十三篇入口。
 - `ji.html`：由原型 `index.html` 拆出的《计篇》精读页。
-- `zuozhan.html` 至 `yongjian.html`：其余十二篇原型精读页，每篇包含篇章骨架、逐句讲解、概念图谱和全文复读。
+- `zuozhan.html` 至 `yongjian.html`：其余十二篇结构化导读页，每篇包含篇章骨架、逐句讲解、概念图谱和全文复读。
 
 ## 数据
 

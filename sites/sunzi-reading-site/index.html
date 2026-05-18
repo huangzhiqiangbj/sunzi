@@ -10,46 +10,130 @@
   <header class="site-header">
     <a class="brand" href="./index.html"><span class="seal">武</span><span>孙子兵法导读</span></a>
     <nav class="top-nav" aria-label="主导航">
-      <a href="#chapters">十三篇</a>
-      <a href="#method">读法</a>
+      <a href="#book-map">十三篇地图</a>
+      <a href="#book-graph">全书图谱</a>
+      <a href="#concepts">核心概念</a>
     </nav>
   </header>
 
   <main class="shell">
     <section class="hero two-column">
       <div>
-        <span class="eyebrow">Sunzi Reading Prototype</span>
+        <span class="eyebrow">Sunzi Reading Site</span>
         <h1>把《孙子兵法》十三篇读成一套可进入的判断系统</h1>
-        <p class="lead">这个新站以 2026-05-16 的十三篇导读原型为正文，只借用原首页的纸感、朱砂色和结构化入口。点击任一篇，进入对应的逐句讲解、篇章骨架、概念图谱和全文复读。</p>
+        <p class="lead">先用“十三篇地图”建立全书方向，再进入任一篇细读。每篇都围绕一个核心问题展开：先看本篇骨架，再读逐句讲解，最后回到全文复读，把概念、句子和篇章重新合起来。</p>
         <div class="action-row">
           <a class="button primary" href="./ji.html">从《计篇》开始</a>
-          <a class="button" href="#chapters">浏览十三篇</a>
+          <a class="button" href="#book-map">先看十三篇地图</a>
         </div>
       </div>
       <aside class="overview-card" id="method">
-        <h2>今日新版读法</h2>
+        <h2>整书读法</h2>
         <ol class="compact-list">
-          <li>首页只做入口，不再混用旧站阅读器。</li>
-          <li>十三篇均来自原型目录的独立页面。</li>
-          <li>每篇先看骨架，再读逐句讲解。</li>
-          <li>最后回到全文复读，把拆解合回原文。</li>
+          <li>先看十三篇分别回答什么问题。</li>
+          <li>再抓“判断、取胜、场景、边界与情报”四层结构。</li>
+          <li>进入篇章后，先读骨架，再读逐句卡片。</li>
+          <li>最后用全文复读检验是否真正读通。</li>
         </ol>
       </aside>
     </section>
 
-    <section class="section">
+
+    <section class="section" id="book-map">
       <div class="section-header">
         <div>
-          <span class="eyebrow">Book Architecture</span>
-          <h2>总章篇：十三篇在讲什么</h2>
+          <span class="eyebrow">Book Map</span>
+          <h2>十三篇地图</h2>
         </div>
-        <p class="section-desc">从战前判断、成本控制、造胜势，到场景权变、高风险手段和情报系统，十三篇共同构成一条连续的战略阅读路线。</p>
+        <p class="section-desc">每张卡片只保留一个核心问题。先知道每篇在问什么，再进入原文，会比直接从古文开读轻很多。</p>
       </div>
-      <div class="architecture">
-        <article class="card"><h3>一、先判断能不能打</h3><p>《计篇》《作战篇》《谋攻篇》处理战争是否值得发动、代价如何控制、怎样以最低成本达成目标。</p></article>
-        <article class="card"><h3>二、先造胜势再交锋</h3><p>《军形篇》《兵势篇》《虚实篇》讨论如何先立于不败、组织势能、调动对手并寻找虚处。</p></article>
-        <article class="card"><h3>三、把行动放进场景</h3><p>《军争篇》《九变篇》《行军篇》《地形篇》《九地篇》把判断落到行军、地形、处境、军心和临场权变。</p></article>
-        <article class="card"><h3>四、用边界和情报收束</h3><p>《火攻篇》《用间篇》提醒高风险手段必须慎用，而情报是所有胜负判断的关键来源。</p></article>
+      <div class="book-map-grid">
+        <a class="map-card" href="./ji.html"><small>第一篇</small><strong>计篇</strong><p>能不能打，凭什么胜？</p><span>五事 / 七计 / 庙算</span></a>
+        <a class="map-card" href="./zuozhan.html"><small>第二篇</small><strong>作战篇</strong><p>打起来之后如何避免拖垮国家？</p><span>成本 / 速胜 / 后勤</span></a>
+        <a class="map-card" href="./mougong.html"><small>第三篇</small><strong>谋攻篇</strong><p>怎样用最低代价达成目的？</p><span>全胜 / 伐谋 / 知彼知己</span></a>
+        <a class="map-card" href="./junxing.html"><small>第四篇</small><strong>军形篇</strong><p>如何先保证自己不败？</p><span>不可胜 / 可胜 / 形</span></a>
+        <a class="map-card" href="./bingshi.html"><small>第五篇</small><strong>兵势篇</strong><p>如何让组织形成压倒性势能？</p><span>势 / 奇正 / 节</span></a>
+        <a class="map-card" href="./xushi.html"><small>第六篇</small><strong>虚实篇</strong><p>如何让对方暴露弱点？</p><span>虚实 / 致人 / 避实击虚</span></a>
+        <a class="map-card" href="./junzheng.html"><small>第七篇</small><strong>军争篇</strong><p>如何在行军和接敌中占先？</p><span>迂直 / 利害 / 军争</span></a>
+        <a class="map-card" href="./jiubian.html"><small>第八篇</small><strong>九变篇</strong><p>原则如何转化为临场判断？</p><span>九变 / 利害 / 将患</span></a>
+        <a class="map-card" href="./xingjun.html"><small>第九篇</small><strong>行军篇</strong><p>如何从迹象判断局势？</p><span>相敌 / 军纪 / 地貌</span></a>
+        <a class="map-card" href="./dixing.html"><small>第十篇</small><strong>地形篇</strong><p>地形如何决定部署？</p><span>六地 / 六败 / 知地</span></a>
+        <a class="map-card" href="./jiudi.html"><small>第十一篇</small><strong>九地篇</strong><p>处在不同地势时，军心如何变化？</p><span>九地 / 死地 / 并气</span></a>
+        <a class="map-card" href="./huogong.html"><small>第十二篇</small><strong>火攻篇</strong><p>何时使用高风险手段？</p><span>火攻 / 慎战 / 时机</span></a>
+        <a class="map-card" href="./yongjian.html"><small>第十三篇</small><strong>用间篇</strong><p>信息如何成为战略优势？</p><span>五间 / 先知 / 情报</span></a>
+      </div>
+      <div class="chapter-detail homepage-detail">
+        <div class="detail-box">
+          <span class="eyebrow">全书骨架</span>
+          <h3>从“能不能打”到“凭什么先知”</h3>
+          <p>十三篇不是十三个技巧清单，而是一条判断链：先算胜负与成本，再建立不败和胜势，随后进入军争、地形、九地等场景，最后用火攻边界和情报系统收束。</p>
+        </div>
+        <div class="detail-box">
+          <h3>阅读顺序</h3>
+          <p>如果是第一次读，建议按原书顺序读；如果是复习，可按四层结构跳读：判断层、取胜层、场景层、边界与情报层。</p>
+          <div class="tag-row"><span class="tag">判断优先于行动</span><span class="tag">胜势优先于交战</span><span class="tag">结构优先于名句</span><span class="tag">概念优先于翻译</span></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="book-graph">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Book Graph</span>
+          <h2>全书图谱：十三篇如何互相承接</h2>
+        </div>
+        <p class="section-desc">这张图谱不是目录，而是阅读关系图：先看判断与成本，再看取胜机制，随后进入具体场景，最后用边界和情报收束全书。</p>
+      </div>
+      <div class="book-graph">
+        <div class="graph-lane">
+          <div class="lane-label"><strong>一、入口判断</strong><span>先决定能否行动、代价多大、目标如何达成。</span></div>
+          <div class="lane-nodes">
+            <a class="graph-node primary" href="./ji.html#map"><small>01</small><strong>计篇</strong><span>建立五事、七计、庙算的判断入口。</span></a>
+            <i>成本校验</i>
+            <a class="graph-node" href="./zuozhan.html#map"><small>02</small><strong>作战篇</strong><span>把胜算放回财政、民力、后勤和时间。</span></a>
+            <i>目标降损</i>
+            <a class="graph-node" href="./mougong.html#map"><small>03</small><strong>谋攻篇</strong><span>用全胜、伐谋、伐交降低破坏和消耗。</span></a>
+          </div>
+        </div>
+        <div class="graph-lane">
+          <div class="lane-label"><strong>二、造胜机制</strong><span>把“可以胜”变成“不败、势能和主动权”。</span></div>
+          <div class="lane-nodes">
+            <a class="graph-node" href="./junxing.html#map"><small>04</small><strong>军形篇</strong><span>先立不可胜，等待敌之可胜。</span></a>
+            <i>组织成势</i>
+            <a class="graph-node" href="./bingshi.html#map"><small>05</small><strong>兵势篇</strong><span>用分数、奇正、节奏形成势能。</span></a>
+            <i>调动敌人</i>
+            <a class="graph-node" href="./xushi.html#map"><small>06</small><strong>虚实篇</strong><span>致人而不致于人，避实击虚。</span></a>
+          </div>
+        </div>
+        <div class="graph-lane wide">
+          <div class="lane-label"><strong>三、行动场景</strong><span>当军队真正移动、接敌、入地形后，判断要随场景变化。</span></div>
+          <div class="lane-nodes">
+            <a class="graph-node" href="./junzheng.html#map"><small>07</small><strong>军争篇</strong><span>争主动权，同时警惕争利之危。</span></a>
+            <i>原则转化</i>
+            <a class="graph-node" href="./jiubian.html#map"><small>08</small><strong>九变篇</strong><span>途、军、城、地、君命都要放回利害。</span></a>
+            <i>观察敌情</i>
+            <a class="graph-node" href="./xingjun.html#map"><small>09</small><strong>行军篇</strong><span>从地貌、鸟兽、尘土、言辞读局势。</span></a>
+            <i>空间约束</i>
+            <a class="graph-node" href="./dixing.html#map"><small>10</small><strong>地形篇</strong><span>地形是兵之助，也是将之责任。</span></a>
+            <i>处境心理</i>
+            <a class="graph-node" href="./jiudi.html#map"><small>11</small><strong>九地篇</strong><span>处境改变军心，九地改变行动原则。</span></a>
+          </div>
+        </div>
+        <div class="graph-lane final">
+          <div class="lane-label"><strong>四、边界与情报</strong><span>最后两篇不是附录，而是给全书加上“高风险手段”和“信息来源”的边界。</span></div>
+          <div class="lane-nodes">
+            <a class="graph-node caution" href="./huogong.html#map"><small>12</small><strong>火攻篇</strong><span>火攻、水攻等非常手段必须受时机和利益约束。</span></a>
+            <i>先知支撑</i>
+            <a class="graph-node primary" href="./yongjian.html#map"><small>13</small><strong>用间篇</strong><span>先知必取于人，情报支撑三军行动。</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="graph-explain">
+        <article><strong>《计篇》是入口，不是孤立一篇。</strong><span>它给出判断模型；《作战篇》检查成本，《谋攻篇》规定低破坏的胜利目标。</span></article>
+        <article><strong>中间三篇讲“胜利如何形成”。</strong><span>军形先立不败，兵势组织势能，虚实把势能打到敌人的虚处。</span></article>
+        <article><strong>场景篇负责把原则落地。</strong><span>军争、九变、行军、地形、九地分别处理速度、权变、观察、空间和军心。</span></article>
+        <article><strong>末两篇是边界和信息系统。</strong><span>火攻提醒不能因怒兴师；用间说明没有敌情，前面的判断都无从成立。</span></article>
       </div>
     </section>
 
@@ -59,95 +143,95 @@
           <span class="eyebrow">Contents</span>
           <h2>十三篇目录</h2>
         </div>
-        <p class="section-desc">这里的入口直接通向原型精读页，不再调用旧站的统一阅读器或全书概念页。</p>
+        <p class="section-desc">点击任一篇进入完整导读页：先看本篇骨架，再读逐句讲解、概念图谱和篇章全文。</p>
       </div>
       <div class="chapter-grid">
         <a class="chapter-card" href="./ji.html">
-          <small>第1篇 · 原型精读页</small>
+          <small>第1篇 · 结构化导读</small>
           <strong>计篇</strong>
           <span>开战前的总判断</span>
           <p>能不能打，凭什么胜？</p>
           <div class="tag-row"><span class="tag">慎战</span><span class="tag">五事</span><span class="tag">七计</span><span class="tag">庙算</span><span class="tag">诡道</span></div>
         </a>
         <a class="chapter-card" href="./zuozhan.html">
-          <small>第2篇 · 原型精读页</small>
+          <small>第2篇 · 结构化导读</small>
           <strong>作战篇</strong>
           <span>战争成本与速胜</span>
           <p>怎样避免战争拖垮国家？</p>
           <div class="tag-row"><span class="tag">速胜</span><span class="tag">成本</span><span class="tag">远输</span><span class="tag">因粮于敌</span></div>
         </a>
         <a class="chapter-card" href="./mougong.html">
-          <small>第3篇 · 原型精读页</small>
+          <small>第3篇 · 结构化导读</small>
           <strong>谋攻篇</strong>
           <span>不战而屈人之兵</span>
           <p>怎样用最低代价达成目标？</p>
           <div class="tag-row"><span class="tag">全胜</span><span class="tag">伐谋</span><span class="tag">攻城</span><span class="tag">知彼知己</span></div>
         </a>
         <a class="chapter-card" href="./junxing.html">
-          <small>第4篇 · 原型精读页</small>
+          <small>第4篇 · 结构化导读</small>
           <strong>军形篇</strong>
           <span>先立于不败</span>
           <p>如何先保证自己不败？</p>
           <div class="tag-row"><span class="tag">不可胜</span><span class="tag">可胜</span><span class="tag">形</span><span class="tag">胜可知</span></div>
         </a>
         <a class="chapter-card" href="./bingshi.html">
-          <small>第5篇 · 原型精读页</small>
+          <small>第5篇 · 结构化导读</small>
           <strong>兵势篇</strong>
           <span>组织力量与势能</span>
           <p>如何让组织形成压倒性势能？</p>
           <div class="tag-row"><span class="tag">势</span><span class="tag">奇正</span><span class="tag">节</span><span class="tag">任势</span></div>
         </a>
         <a class="chapter-card" href="./xushi.html">
-          <small>第6篇 · 原型精读页</small>
+          <small>第6篇 · 结构化导读</small>
           <strong>虚实篇</strong>
           <span>调动对手而不被调动</span>
           <p>如何让对方暴露弱点？</p>
           <div class="tag-row"><span class="tag">虚实</span><span class="tag">致人</span><span class="tag">无形</span><span class="tag">避实击虚</span></div>
         </a>
         <a class="chapter-card" href="./junzheng.html">
-          <small>第7篇 · 原型精读页</small>
+          <small>第7篇 · 结构化导读</small>
           <strong>军争篇</strong>
           <span>争夺主动权</span>
           <p>如何在行军和接敌中占先？</p>
           <div class="tag-row"><span class="tag">军争</span><span class="tag">迂直</span><span class="tag">风林火山</span><span class="tag">治气</span></div>
         </a>
         <a class="chapter-card" href="./jiubian.html">
-          <small>第8篇 · 原型精读页</small>
+          <small>第8篇 · 结构化导读</small>
           <strong>九变篇</strong>
           <span>灵活变通</span>
           <p>原则如何转化为临场判断？</p>
           <div class="tag-row"><span class="tag">九变</span><span class="tag">利害</span><span class="tag">五危</span><span class="tag">君命有所不受</span></div>
         </a>
         <a class="chapter-card" href="./xingjun.html">
-          <small>第9篇 · 原型精读页</small>
+          <small>第9篇 · 结构化导读</small>
           <strong>行军篇</strong>
           <span>行军观察与军纪</span>
           <p>如何从迹象判断局势？</p>
           <div class="tag-row"><span class="tag">处军</span><span class="tag">相敌</span><span class="tag">鸟兽尘辞</span><span class="tag">文武并用</span></div>
         </a>
         <a class="chapter-card" href="./dixing.html">
-          <small>第10篇 · 原型精读页</small>
+          <small>第10篇 · 结构化导读</small>
           <strong>地形篇</strong>
           <span>地形与责任</span>
           <p>地形如何决定部署？</p>
           <div class="tag-row"><span class="tag">六地</span><span class="tag">六败</span><span class="tag">知地</span><span class="tag">将之任</span></div>
         </a>
         <a class="chapter-card" href="./jiudi.html">
-          <small>第11篇 · 原型精读页</small>
+          <small>第11篇 · 结构化导读</small>
           <strong>九地篇</strong>
           <span>不同处境下的组织心理</span>
           <p>处在不同地势时，军心如何变化？</p>
           <div class="tag-row"><span class="tag">九地</span><span class="tag">死地</span><span class="tag">率然</span><span class="tag">并气积力</span></div>
         </a>
         <a class="chapter-card" href="./huogong.html">
-          <small>第12篇 · 原型精读页</small>
+          <small>第12篇 · 结构化导读</small>
           <strong>火攻篇</strong>
           <span>非常手段与风险边界</span>
           <p>何时使用高风险手段？</p>
           <div class="tag-row"><span class="tag">火攻</span><span class="tag">五火</span><span class="tag">费留</span><span class="tag">慎动</span></div>
         </a>
         <a class="chapter-card" href="./yongjian.html">
-          <small>第13篇 · 原型精读页</small>
+          <small>第13篇 · 结构化导读</small>
           <strong>用间篇</strong>
           <span>情报系统</span>
           <p>信息如何成为战略优势？</p>
@@ -155,6 +239,32 @@
         </a>
       </div>
     </section>
+    <section class="section" id="concepts">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Core Concepts</span>
+          <h2>核心概念体系：逐篇概念索引</h2>
+        </div>
+        <p class="section-desc">这里按十三篇提取核心概念。每个概念都链接到对应原文句子，点击后直接进入该篇逐句讲解的位置。</p>
+      </div>
+      <div class="chapter-concept-index">
+        <article class="chapter-concept-card"><header><small>第1篇</small><h3>计篇</h3><p>战前判断模型：先察、再比较、后造势。</p></header><div class="sentence-concepts"><a href="./ji.html#ji-01"><strong>慎战</strong><span>战争是国之大事，不可不察。</span></a><a href="./ji.html#ji-02"><strong>五事</strong><span>用五个变量衡量胜负基础。</span></a><a href="./ji.html#ji-10"><strong>七计</strong><span>把五事转成双方比较题。</span></a><a href="./ji.html#ji-19"><strong>庙算</strong><span>未战先算，胜负先见。</span></a></div></article>
+        <article class="chapter-concept-card"><header><small>第2篇</small><h3>作战篇</h3><p>战争成本模型：胜要快，久则伤国。</p></header><div class="sentence-concepts"><a href="./zuozhan.html#zuozhan-01"><strong>日费千金</strong><span>大军启动就是国家级消耗。</span></a><a href="./zuozhan.html#zuozhan-02"><strong>兵贵胜</strong><span>胜利贵在尽快，不贵持久。</span></a><a href="./zuozhan.html#zuozhan-07"><strong>因粮于敌</strong><span>降低远输和国内征发压力。</span></a><a href="./zuozhan.html#zuozhan-16"><strong>民之司命</strong><span>知兵之将关系国家安危。</span></a></div></article>
+        <article class="chapter-concept-card"><header><small>第3篇</small><h3>谋攻篇</h3><p>低代价取胜模型：以全争于天下。</p></header><div class="sentence-concepts"><a href="./mougong.html#mougong-01"><strong>全国为上</strong><span>保全目标优于破坏目标。</span></a><a href="./mougong.html#mougong-02"><strong>不战而屈</strong><span>最高胜利不依赖战斗消耗。</span></a><a href="./mougong.html#mougong-03"><strong>上兵伐谋</strong><span>进攻层级从谋到城递降。</span></a><a href="./mougong.html#mougong-18"><strong>知彼知己</strong><span>胜负判断来自双向理解。</span></a></div></article>
+        <article class="chapter-concept-card"><header><small>第4篇</small><h3>军形篇</h3><p>不败位置模型：先让自己不可胜。</p></header><div class="sentence-concepts"><a href="./junxing.html#junxing-01"><strong>先为不可胜</strong><span>先建立不败位置，再等敌可胜。</span></a><a href="./junxing.html#junxing-02"><strong>在己在敌</strong><span>不败可控，可胜取决于敌。</span></a><a href="./junxing.html#junxing-11"><strong>胜兵先胜</strong><span>胜利先在战前条件中形成。</span></a><a href="./junxing.html#junxing-13"><strong>度量数称胜</strong><span>把胜势转成可衡量链条。</span></a></div></article>
+        <article class="chapter-concept-card"><header><small>第5篇</small><h3>兵势篇</h3><p>组织势能模型：用结构和节奏推动人。</p></header><div class="sentence-concepts"><a href="./bingshi.html#bingshi-01"><strong>分数形名</strong><span>大军先靠编制和信号组织。</span></a><a href="./bingshi.html#bingshi-04"><strong>以正合，以奇胜</strong><span>正面承接，变化突破。</span></a><a href="./bingshi.html#bingshi-08"><strong>势与节</strong><span>势是力量积累，节是瞬间释放。</span></a><a href="./bingshi.html#bingshi-15"><strong>求之于势</strong><span>善战者设计势，不只责个人。</span></a></div></article>
+        <article class="chapter-concept-card"><header><small>第6篇</small><h3>虚实篇</h3><p>主动权模型：调动对手，打在虚处。</p></header><div class="sentence-concepts"><a href="./xushi.html#xushi-02"><strong>致人</strong><span>让敌被我调动，而不是我被敌调动。</span></a><a href="./xushi.html#xushi-09"><strong>无形</strong><span>隐藏形态，使敌不可窥测。</span></a><a href="./xushi.html#xushi-13"><strong>我专敌分</strong><span>集中打分散，形成局部优势。</span></a><a href="./xushi.html#xushi-20"><strong>避实击虚</strong><span>像水一样因地因敌制胜。</span></a></div></article>
+        <article class="chapter-concept-card"><header><small>第7篇</small><h3>军争篇</h3><p>争先模型：主动权与代价一起算。</p></header><div class="sentence-concepts"><a href="./junzheng.html#junzheng-01"><strong>军争</strong><span>两军相对，最难在争主动。</span></a><a href="./junzheng.html#junzheng-02"><strong>以迂为直</strong><span>把远路变近，把患转为利。</span></a><a href="./junzheng.html#junzheng-07"><strong>辎重粮食委积</strong><span>无后勤则争利变成亡路。</span></a><a href="./junzheng.html#junzheng-14"><strong>夺气夺心</strong><span>军心气势也是可争对象。</span></a></div></article>
+        <article class="chapter-concept-card"><header><small>第8篇</small><h3>九变篇</h3><p>权变模型：原则必须回到利害现场。</p></header><div class="sentence-concepts"><a href="./jiubian.html#jiubian-02"><strong>五种处地</strong><span>地势不同，行动原则不同。</span></a><a href="./jiubian.html#jiubian-03"><strong>有所不为</strong><span>路、军、城、地、君命都可变通。</span></a><a href="./jiubian.html#jiubian-06"><strong>利害并观</strong><span>智者之虑必杂于利害。</span></a><a href="./jiubian.html#jiubian-11"><strong>将有五危</strong><span>将领性格也会成为风险。</span></a></div></article>
+        <article class="chapter-concept-card"><header><small>第9篇</small><h3>行军篇</h3><p>观察模型：从环境迹象读敌情。</p></header><div class="sentence-concepts"><a href="./xingjun.html#xingjun-01"><strong>处军相敌</strong><span>行军先看地势和驻处。</span></a><a href="./xingjun.html#xingjun-14"><strong>鸟起兽骇</strong><span>自然迹象可能透露伏兵。</span></a><a href="./xingjun.html#xingjun-15"><strong>尘形辨敌</strong><span>尘土形态对应车、徒、樵采、营军。</span></a><a href="./xingjun.html#xingjun-18"><strong>料敌取人</strong><span>兵不贵多，贵在并力料敌。</span></a></div></article>
+        <article class="chapter-concept-card"><header><small>第10篇</small><h3>地形篇</h3><p>空间责任模型：地形辅助胜利，也暴露将过。</p></header><div class="sentence-concepts"><a href="./dixing.html#dixing-01"><strong>六地</strong><span>通、挂、支、隘、险、远。</span></a><a href="./dixing.html#dixing-08"><strong>六败</strong><span>败因多非天灾，而是将过。</span></a><a href="./dixing.html#dixing-12"><strong>地形者兵之助</strong><span>地形辅助料敌制胜。</span></a><a href="./dixing.html#dixing-16"><strong>知天知地</strong><span>知彼知己之外，还要知天知地。</span></a></div></article>
+        <article class="chapter-concept-card"><header><small>第11篇</small><h3>九地篇</h3><p>处境心理模型：地势改变军心和行动。</p></header><div class="sentence-concepts"><a href="./jiudi.html#jiudi-01"><strong>九地</strong><span>九种处境决定不同用兵原则。</span></a><a href="./jiudi.html#jiudi-07"><strong>先夺所爱</strong><span>先夺敌人所依赖之利。</span></a><a href="./jiudi.html#jiudi-09"><strong>深入则专</strong><span>深入敌境会改变军心状态。</span></a><a href="./jiudi.html#jiudi-12"><strong>率然</strong><span>军队要像常山之蛇首尾相应。</span></a></div></article>
+        <article class="chapter-concept-card"><header><small>第12篇</small><h3>火攻篇</h3><p>高风险手段模型：非常手段必须受边界约束。</p></header><div class="sentence-concepts"><a href="./huogong.html#huogong-01"><strong>五火</strong><span>火人、火积、火辎、火库、火队。</span></a><a href="./huogong.html#huogong-03"><strong>发火有时</strong><span>火攻受干燥、日期和风制约。</span></a><a href="./huogong.html#huogong-09"><strong>费留</strong><span>战胜后不修其政，胜利会滞留成灾。</span></a><a href="./huogong.html#huogong-10"><strong>非利不动</strong><span>行动必须合利、合得、合危。</span></a></div></article>
+        <article class="chapter-concept-card"><header><small>第13篇</small><h3>用间篇</h3><p>情报模型：先知来自人，不来自猜测。</p></header><div class="sentence-concepts"><a href="./yongjian.html#yongjian-03"><strong>先知</strong><span>明君贤将动而胜人，靠先知。</span></a><a href="./yongjian.html#yongjian-04"><strong>必取于人</strong><span>不可取鬼神，不可象事，必取于人。</span></a><a href="./yongjian.html#yongjian-05"><strong>五间</strong><span>乡间、内间、反间、死间、生间。</span></a><a href="./yongjian.html#yongjian-11"><strong>反间</strong><span>五间之事，知之必在反间。</span></a></div></article>
+      </div>
+    </section>
+
+
   </main>
 </body>
 </html>

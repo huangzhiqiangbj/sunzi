@@ -594,6 +594,22 @@
       });
     }
 
+    function handleInitialHash() {
+      const sentenceId = decodeURIComponent(window.location.hash.slice(1));
+      if (!sentenceId) return;
+      const hasSentence = bookData.sentences.some((sentence) => sentence.id === sentenceId);
+      if (!hasSentence) return;
+      state.query = "";
+      setActiveSentence(sentenceId, false);
+      requestAnimationFrame(() => {
+        const element = document.getElementById(sentenceId);
+        if (!element) return;
+        const rect = element.getBoundingClientRect();
+        const top = rect.top + window.pageYOffset - (window.innerHeight / 2) + (rect.height / 2);
+        window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+      });
+    }
+
     function init() {
       state.read.add(state.activeSentence);
       renderReader();
@@ -601,6 +617,7 @@
       renderConceptPanel();
       renderFullText();
       setupSearch();
+      handleInitialHash();
       window.addEventListener("resize", renderGraph);
     }
 
